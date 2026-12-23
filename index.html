@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic IDE: build AI workflows on a canvas</title>
+<meta name="description" content="A Windows desktop app for building AI agent workflows. Connect steps on a canvas, run them on your own PC, and export the Python behind them.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Agentic IDE">
+<meta property="og:description" content="Build AI workflows on a canvas, and keep the code. For Windows.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main">Agentic IDE</a>
+    <nav aria-label="Main">
+      <a href="#product">Product</a>
+      <a href="#nodes">Nodes</a>
+      <a href="#features">All features</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn primary small" href="#install">Install</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>Build AI workflows on a canvas, and keep the code</h1>
+      <div>
+        <p>Agentic IDE is a Windows app for building AI agents. Connect the steps, run them on your own PC, and open the Python behind them whenever you want.</p>
+        <div class="actions">
+          <a class="btn primary" data-download href="https://github.com/kashyapbinu/agentic-ide-app/releases/latest/download/Agentic-IDE-Setup.exe">Download for Windows</a>
+          <a class="btn" href="#product">See how it works</a>
+        </div>
+        <p class="facts">Version <span data-version>0.1.0</span>, <span data-size>241 MB</span>. No account needed.</p>
+      </div>
+    </div>
+    <picture class="hero-shot" style="display:block">
+      <source media="(max-width: 600px)" srcset="assets/shots/canvas-phone.webp">
+      <img src="assets/shots/canvas.webp" width="2882" height="1802" fetchpriority="high" alt="A support workflow on the canvas. The AI has drafted a refund reply and the run is waiting for a person to approve it.">
+    </picture>
+  </div>
+</div>
+
+<section id="product">
+  <div class="wrap stack-gap">
+    <div class="duo">
+      <div>
+        <h2>The canvas and the Python stay in step</h2>
+        <p class="lead">Every workflow is also a LangGraph script. Change the canvas and the code follows. Change the nodes or connections in the code and apply them back to the canvas.</p>
+        <ul class="points">
+          <li><b>Export a script that runs without the app.</b> Take it to a server, a repo or another team.</li>
+          <li><b>Jump from any node to its function</b> with View code.</li>
+          <li><b>Workflows are plain JSON files,</b> so they work with Git.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/shots/split.webp" width="2385" height="1114" loading="lazy" alt="Split view: the workflow canvas on the left and its generated Python on the right."></div>
+    </div>
+
+    <div class="duo flip">
+      <div>
+        <h2>Stop at any step and see what the AI was given</h2>
+        <p class="lead">Nodes light up as they run, and each one shows its output, time, tokens and estimated cost.</p>
+        <ul class="points">
+          <li><b>Breakpoints</b> pause a run so you can edit the input to the next step.</li>
+          <li><b>Run from here</b> repeats one step without paying for the earlier ones again.</li>
+          <li><b>Pinned outputs</b> hold a step still while you work on the rest.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/shots/debugger.webp" width="2385" height="1406" loading="lazy" alt="A run paused at a breakpoint before the AI step, with the step's input open for editing."></div>
+    </div>
+
+    <div class="duo">
+      <div>
+        <h2>Test a prompt before you trust it</h2>
+        <p class="lead">Save example inputs with the workflow, say what a good answer looks like, and run them all after each change.</p>
+        <ul class="points">
+          <li><b>Check by rule, by JSON or by AI judge.</b></li>
+          <li><b>Compare two runs</b> to see which cases were fixed and which broke.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/shots/tests.webp" width="1726" height="1040" loading="lazy" alt="The Tests tab with two of two test cases passed."></div>
+    </div>
+
+    <div class="duo flip">
+      <div>
+        <h2>Let it run while you do something else</h2>
+        <p class="lead">Put a saved workflow on a schedule, or start it from another program on your PC.</p>
+        <ul class="points">
+          <li><b>Schedules</b> run every few minutes, or on chosen days at a set time.</li>
+          <li><b>Local webhooks</b> each have their own access token.</li>
+          <li><b>The command line</b> runs, checks and exports workflows from scripts.</li>
+          <li><b>Notifications</b> tell you when a run fails or needs your approval.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/shots/automate.webp" width="1746" height="1040" loading="lazy" alt="Setting up a weekday schedule in the Automate tab."></div>
+    </div>
+
+    <div class="duo">
+      <div>
+        <h2>A code editor and terminal are built in</h2>
+        <p class="lead">The Workspace tab opens any folder, so you can write the scripts around your workflow in the same window.</p>
+        <ul class="points">
+          <li><b>Edit</b> with autocomplete, parameter hints and find in files.</li>
+          <li><b>Run files</b> with F5, in PowerShell, Command Prompt or Git Bash.</li>
+          <li><b>Review and commit</b> your changes with Git.</li>
+          <li><b>Start Claude Code</b> in the folder with one button, if you have it installed.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/shots/workspace.webp" width="2882" height="1802" loading="lazy" alt="The Workspace tab: file explorer, a Python file in the editor and a PowerShell terminal."></div>
+    </div>
+  </div>
+</section>
+
+<section id="nodes">
+  <div class="wrap">
+    <h2>21 nodes to build with</h2>
+    <p class="lead">Drag them in and connect them. Simple mode shows the settings most people need. Advanced mode adds the rest.</p>
+    <div class="nodes">
+      <div class="group"><h3>AI</h3><ul>
+        <li><b>AI Agent</b>Does a task, calls the tools you connect, remembers a conversation, and answers in text or JSON. Agents can also lead other agents.</li></ul></div>
+      <div class="group"><h3>Knowledge (RAG)</h3><ul>
+        <li><b>Knowledge Base</b>Finds the relevant passages in a folder, web pages, Notion, GitHub, Google Drive, OneDrive or SharePoint, by keyword, by meaning or both.</li></ul></div>
+      <div class="group"><h3>Tools</h3><ul>
+        <li><b>HTTP Request</b>Calls any web API.</li>
+        <li><b>Python Code</b>Runs your own function.</li>
+        <li><b>MCP Server</b>Gives an agent every tool a server offers.</li>
+        <li><b>MCP Tool</b>Uses one of those tools as its own step.</li></ul></div>
+      <div class="group"><h3>Logic</h3><ul>
+        <li><b>Decide</b>Picks a path by rules, or lets the AI choose.</li>
+        <li><b>Loop</b>Repeats for each item, or until a condition is met.</li>
+        <li><b>Sub-workflow</b>Runs another saved workflow as one step.</li></ul></div>
+      <div class="group"><h3>Human</h3><ul>
+        <li><b>Human Approval</b>Pauses until a person approves or rejects.</li></ul></div>
+      <div class="group"><h3>Files</h3><ul>
+        <li><b>Read File</b>Opens text, PDF and Word files from your PC, GitHub, Google Drive, OneDrive or SharePoint.</li>
+        <li><b>Write File</b>Shows you the change before saving it.</li></ul></div>
+      <div class="group"><h3>Apps</h3><ul>
+        <li><b>Slack</b>Posts to a channel or reads its latest messages.</li>
+        <li><b>Google Sheets</b>Reads rows or adds new ones.</li>
+        <li><b>Notion</b>Reads a page or adds text to it.</li></ul></div>
+      <div class="group"><h3>Guardrails</h3><ul>
+        <li><b>Hide Personal Data</b>Replaces emails, phone numbers, card numbers and more.</li>
+        <li><b>Content Filter</b>Blocks words, patterns or content an AI judges unsafe.</li>
+        <li><b>Budget Limit</b>Changes path or stops when a run has spent too much.</li></ul></div>
+      <div class="group"><h3>Data</h3><ul>
+        <li><b>Transform</b>Fills a template, picks a field or parses JSON.</li></ul></div>
+      <div class="group"><h3>Start and end</h3><ul>
+        <li><b>Input</b>Takes the value you give the run.</li>
+        <li><b>Output</b>Holds the result.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="providers">
+  <div class="wrap">
+    <h2>Use the AI you already pay for, or one on your PC</h2>
+    <p class="lead">Set a default for new steps, choose a different model for any one of them, and add fallbacks for when a provider is down.</p>
+    <ul class="providers">
+      <li>Anthropic Claude</li><li>OpenAI</li><li>Google Gemini</li><li>Mistral</li><li>Groq</li><li>DeepSeek</li><li>xAI Grok</li><li>OpenRouter</li><li>Together AI</li><li>Fireworks AI</li><li>Cerebras</li><li>Ollama (local)</li><li>LM Studio (local)</li><li>Any OpenAI-compatible server</li>
+    </ul>
+    <div class="trio">
+      <div><h3>Your keys stay in Windows</h3><p>API keys are kept in Windows Credential Manager. They are never written to workflow files, and they are removed from run history.</p></div>
+      <div><h3>Your files stay on your PC</h3><p>Workflows, history and document indexes are stored locally. Data leaves only when a step sends it to an AI provider or service you chose.</p></div>
+      <div><h3>You approve what gets written</h3><p>Writing a file, or posting to Slack, Sheets or Notion, asks you first by default. File changes are shown line by line.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything in the app</h2>
+    <div class="all">
+      <div><h3>Building</h3><ul>
+        <li>Drag-and-drop canvas with undo, copy and paste</li>
+        <li>Describe a workflow in words and get a first draft</li>
+        <li>9 starter templates, from a chatbot to a team of agents</li>
+        <li>Save selected steps as a reusable component</li>
+        <li>Turn selected steps into a sub-workflow</li>
+        <li>Simple and Advanced modes</li>
+        <li>Command Palette, menus and keyboard shortcuts</li></ul></div>
+      <div><h3>AI agents</h3><ul>
+        <li>Tool use with a step limit</li>
+        <li>Lead agents that hand work to specialists</li>
+        <li>Conversation memory and a Chat tab</li>
+        <li>Structured JSON answers</li>
+        <li>Web search and page reading with Claude models</li>
+        <li>Fallback models, across providers</li></ul></div>
+      <div><h3>Running and debugging</h3><ul>
+        <li>Live status on every node</li>
+        <li>Output, time, tokens and estimated cost per step</li>
+        <li>Breakpoints with editable input</li>
+        <li>Pinned outputs and Run from here</li>
+        <li>Searchable history of your latest 500 runs</li>
+        <li>Stop a run at any time</li></ul></div>
+      <div><h3>Testing</h3><ul>
+        <li>Test cases saved inside the workflow file</li>
+        <li>Text rules, pattern and JSON checks</li>
+        <li>AI judge with your own criteria</li>
+        <li>Scores, and a comparison between two runs</li></ul></div>
+      <div><h3>Automation</h3><ul>
+        <li>Schedules by interval, or by day and time</li>
+        <li>Local webhooks with access tokens</li>
+        <li>Runs from the system tray with the window closed</li>
+        <li>Option to start with Windows</li>
+        <li>Pause everything with one switch</li>
+        <li>Command line: run, validate, export</li></ul></div>
+      <div><h3>Code</h3><ul>
+        <li>Python (LangGraph) export that runs on its own</li>
+        <li>Python and JSON edits back to the canvas</li>
+        <li>Split view of canvas and code</li>
+        <li>Run the exported script in a terminal</li></ul></div>
+      <div><h3>Workspace</h3><ul>
+        <li>File explorer and tabbed editor</li>
+        <li>Autocomplete for Python, JavaScript, TypeScript, CSS and HTML</li>
+        <li>Find in files, with regex</li>
+        <li>Git changes, side-by-side diff, stage and commit</li>
+        <li>Multiple terminals</li></ul></div>
+      <div><h3>Knowledge</h3><ul>
+        <li>PDF, Word, text and web pages</li>
+        <li>Keyword, semantic and hybrid search</li>
+        <li>Meaning-based search runs on your PC</li>
+        <li>Index updates only what changed</li></ul></div>
+      <div><h3>Safety and files</h3><ul>
+        <li>Keys in Windows Credential Manager</li>
+        <li>Personal data removal, content filter, budget limit</li>
+        <li>Approval before files or apps are changed</li>
+        <li>Unsaved work restored after a crash</li>
+        <li>Logs with keys removed, for support</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap install">
+    <div>
+      <h2>Install Agentic IDE</h2>
+      <p style="margin:18px 0 28px;font-size:18px">One installer with everything the app needs, for 64-bit Windows.</p>
+      <a class="btn primary" data-download href="https://github.com/kashyapbinu/agentic-ide-app/releases/latest/download/Agentic-IDE-Setup.exe">Download for Windows</a>
+      <dl>
+        <dt>Version</dt><dd data-version>0.1.0</dd>
+        <dt>Download</dt><dd data-size>241 MB</dd>
+        <dt>Disk space</dt><dd>About 900 MB</dd>
+        <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
+        <dt>SHA-256</dt><dd><code class="hash" data-sha>d93c1aedd0db36ce9c4d6fea5ee63b0a38bf19bb342872fc64197e8e862ebbef</code></dd>
+      </dl>
+    </div>
+    <ol>
+      <li><h3>Run the installer</h3><p>Open <code>Agentic-IDE-Setup.exe</code> from your Downloads folder and choose where to install it.</p></li>
+      <li><h3>If Windows shows a warning</h3><p>This early version isn't code-signed yet, so SmartScreen may say "Windows protected your PC". If you downloaded it from this page, choose More info, then Run anyway. You can compare the SHA-256 first.</p></li>
+      <li><h3>Connect an AI</h3><p>Open Secrets and paste an API key from your provider. To work without a key, choose Ollama or LM Studio and use a model on your PC.</p></li>
+      <li><h3>Start from a template</h3><p>Choose File, then New, pick a template and press Run.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>Do I need to know how to code?</summary><p>No. You can build, run and schedule workflows from the canvas using forms. The code is there if you or a colleague wants it.</p></details>
+      <details><summary>Do I need an account?</summary><p>Not for Agentic IDE. You do need an API key for hosted AI providers, and they bill you directly for what you use. Local models need no key.</p></details>
+      <details><summary>Does it work offline?</summary><p>Yes, with a local model through Ollama or LM Studio. Steps that call a hosted AI, a website or a cloud app need a connection.</p></details>
+      <details><summary>Am I locked in?</summary><p>No. Export any workflow as a Python script built on LangGraph, an open-source library, and run it without the app.</p></details>
+      <details><summary>Is there a Mac version?</summary><p>Not yet. The app is Windows only today, and a macOS version is planned.</p></details>
+      <details><summary>How do I update?</summary><p>Download the latest installer from this page and run it. Automatic updates are not available yet.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Agentic IDE</span>
+    <a href="#product">Product</a>
+    <a href="#features">All features</a>
+    <a href="#install">Install</a>
+  </div>
+</footer>
+</body>
+</html>
