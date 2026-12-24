@@ -39,7 +39,7 @@
           <a class="btn primary" data-download href="https://github.com/kashyapbinu/agentic-ide-app/releases/latest/download/Agentic-IDE-Setup.exe">Download for Windows</a>
           <a class="btn" href="#product">See how it works</a>
         </div>
-        <p class="facts">Version <span data-version>0.1.0</span>, <span data-size>241 MB</span>. No account needed.</p>
+        <p class="facts">Version <span data-version>0.1.0</span>, <span data-size>241 MB</span>. Needs a Google sign-in, which is limited to invited testers for now.</p>
       </div>
     </div>
     <picture class="hero-shot" style="display:block">
@@ -54,7 +54,7 @@
     <div class="duo">
       <div>
         <h2>The canvas and the Python stay in step</h2>
-        <p class="lead">Every workflow is also a LangGraph script. Change the canvas and the code follows. Change the nodes or connections in the code and apply them back to the canvas.</p>
+        <p class="lead">Every workflow is also a LangGraph script. Change the canvas and the code follows. Change the nodes or connections in the code, and the canvas can follow too.</p>
         <ul class="points">
           <li><b>Export a script that runs without the app.</b> Take it to a server, a repo or another team.</li>
           <li><b>Jump from any node to its function</b> with View code.</li>
@@ -106,7 +106,7 @@
     <div class="duo">
       <div>
         <h2>A code editor and terminal are built in</h2>
-        <p class="lead">The Workspace tab opens any folder, so you can write the scripts around your workflow in the same window.</p>
+        <p class="lead">Open one project folder and the canvas, its code and the Workspace tab all share it. The canvas saves itself there, next to the scripts you write around it.</p>
         <ul class="points">
           <li><b>Edit</b> with autocomplete, parameter hints and find in files.</li>
           <li><b>Run files</b> with F5, in PowerShell, Command Prompt or Git Bash.</li>
@@ -168,7 +168,7 @@
     </ul>
     <div class="trio">
       <div><h3>Your keys stay in Windows</h3><p>API keys are kept in Windows Credential Manager. They are never written to workflow files, and they are removed from run history.</p></div>
-      <div><h3>Your files stay on your PC</h3><p>Workflows, history and document indexes are stored locally. Your data leaves only when a step sends it to an AI provider or service you chose.</p></div>
+      <div><h3>Your files stay on your PC</h3><p>Workflows, history and document indexes are stored locally. They leave only when a step sends them to an AI provider or service you chose. Signing in shares your name and email, not your work.</p></div>
       <div><h3>You approve what gets written</h3><p>Writing a file, or posting to Slack, Sheets or Notion, asks you first by default. File changes are shown line by line.</p></div>
     </div>
   </div>
@@ -185,6 +185,7 @@
         <li>Save selected steps as a reusable component</li>
         <li>Turn selected steps into a sub-workflow</li>
         <li>Simple and Advanced modes</li>
+        <li>Four color palettes, in light or dark</li>
         <li>Command Palette, menus and keyboard shortcuts</li></ul></div>
       <div><h3>AI agents</h3><ul>
         <li>Tool use with a step limit</li>
@@ -218,6 +219,7 @@
         <li>Split view of canvas and code</li>
         <li>Run the exported script in a terminal</li></ul></div>
       <div><h3>Workspace</h3><ul>
+        <li>One project folder for canvas, code and files</li>
         <li>File explorer and tabbed editor</li>
         <li>Autocomplete for Python, JavaScript, TypeScript, CSS and HTML</li>
         <li>Find in files, with regex</li>
@@ -249,12 +251,13 @@
         <dt>Download</dt><dd data-size>241 MB</dd>
         <dt>Disk space</dt><dd>About 900 MB</dd>
         <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
-        <dt>SHA-256</dt><dd><code class="hash" data-sha>f64b5909b26ebf40da6437e48046ee9a0f5438f249502da0cfeb6ad82acfa5e8</code></dd>
+        <dt>SHA-256</dt><dd><code class="hash" data-sha>54638b8a018efe062c026a763b6fa20edb3e0db953367b33f5d1c1f0e8768f26</code></dd>
       </dl>
     </div>
     <ol>
       <li><h3>Run the installer</h3><p>Open <code>Agentic-IDE-Setup.exe</code> from your Downloads folder and choose where to install it.</p></li>
       <li><h3>If Windows shows a warning</h3><p>This early version isn't code-signed yet, so SmartScreen may say "Windows protected your PC". If you downloaded it from this page, choose More info, then Run anyway. You can compare the SHA-256 first.</p></li>
+      <li><h3>Sign in with Google</h3><p>The app opens your browser for this. During testing, use the Google account that was invited.</p></li>
       <li><h3>Connect an AI</h3><p>Open Secrets and paste an API key from your provider. To work without a key, choose Ollama or LM Studio and use a model on your PC.</p></li>
       <li><h3>Start from a template</h3><p>Choose File, then New, pick a template and press Run.</p></li>
     </ol>
@@ -266,11 +269,11 @@
     <h2>Questions</h2>
     <div>
       <details><summary>Do I need to know how to code?</summary><p>No. You can build, run and schedule workflows from the canvas using forms. The code is there if you or a colleague wants it.</p></details>
-      <details><summary>Do I need an account?</summary><p>Not for Agentic IDE. You do need an API key for hosted AI providers, and they bill you directly for what you use. Local models need no key.</p></details>
-      <details><summary>Does it work offline?</summary><p>Yes, with a local model through Ollama or LM Studio. Steps that call a hosted AI, a website or a cloud app need a connection.</p></details>
+      <details><summary>Do I need an account?</summary><p>Yes, you sign in with Google when you first open the app. During testing, only invited Google accounts can sign in. We receive your name and email, and sign-in runs through Supabase. Hosted AI providers also need their own API key, and they bill you directly for what you use. Local models need no key.</p></details>
+      <details><summary>Does it work offline?</summary><p>Yes, once you have signed in, with a local model through Ollama or LM Studio. Steps that call a hosted AI, a website or a cloud app need a connection.</p></details>
       <details><summary>Am I locked in?</summary><p>No. Export any workflow as a Python script built on LangGraph, an open-source library, and run it without the app.</p></details>
       <details><summary>Is there a Mac version?</summary><p>Not yet. The app is Windows only today, and a macOS version is planned.</p></details>
-      <details><summary>How do I update?</summary><p>The app checks for new versions, downloads them in the background and installs them when you restart it. You can turn this off in the Help menu. If you installed the first 0.1.0 build, download the installer from this page once more.</p></details>
+      <details><summary>How do I update?</summary><p>The app checks for new versions, downloads them in the background and installs them when you restart it. You can turn this off in Settings. If you installed an earlier 0.1.0 build, download the installer from this page once more.</p></details>
     </div>
   </div>
 </section>
