@@ -39,7 +39,7 @@
           <a class="btn primary" data-download href="https://github.com/kashyapbinu/agentic-ide-app/releases/latest/download/Agentic-IDE-Setup.exe">Download for Windows</a>
           <a class="btn" href="#product">See how it works</a>
         </div>
-        <p class="facts">Version <span data-version>0.1.0</span>, <span data-size>241 MB</span>. Needs a Google sign-in, which is limited to invited testers for now.</p>
+        <p class="facts">Version <span data-version>0.1.0</span>, <span data-size>242 MB</span>. Needs a Google sign-in, which is limited to invited testers for now.</p>
       </div>
     </div>
     <picture class="hero-shot" style="display:block">
@@ -121,7 +121,7 @@
 
 <section id="nodes">
   <div class="wrap">
-    <h2>21 nodes to build with</h2>
+    <h2>23 nodes to build with</h2>
     <p class="lead">Drag them in and connect them. Simple mode shows the settings most people need. Advanced mode adds the rest.</p>
     <div class="nodes">
       <div class="group"><h3>AI</h3><ul>
@@ -131,7 +131,7 @@
       <div class="group"><h3>Tools</h3><ul>
         <li><b>HTTP Request</b>Calls any web API.</li>
         <li><b>Python Code</b>Runs your own function.</li>
-        <li><b>MCP Server</b>Gives an agent every tool a server offers.</li>
+        <li><b>MCP Server</b>Gives an agent every tool a server offers. A built-in catalog sets up GitHub, Notion, HubSpot, Stripe and more.</li>
         <li><b>MCP Tool</b>Uses one of those tools as its own step.</li></ul></div>
       <div class="group"><h3>Logic</h3><ul>
         <li><b>Decide</b>Picks a path by rules, or lets the AI choose.</li>
@@ -143,6 +143,7 @@
         <li><b>Read File</b>Opens text, PDF and Word files from your PC, GitHub, Google Drive, OneDrive or SharePoint.</li>
         <li><b>Write File</b>Shows you the change before saving it.</li></ul></div>
       <div class="group"><h3>Apps</h3><ul>
+        <li><b>Email</b>Reads, answers, sends or drafts emails in Gmail, Outlook or any other mailbox.</li>
         <li><b>Slack</b>Posts to a channel or reads its latest messages.</li>
         <li><b>Google Sheets</b>Reads rows or adds new ones.</li>
         <li><b>Notion</b>Reads a page or adds text to it.</li></ul></div>
@@ -151,7 +152,8 @@
         <li><b>Content Filter</b>Blocks words, patterns or content an AI judges unsafe.</li>
         <li><b>Budget Limit</b>Changes path or stops when a run has spent too much.</li></ul></div>
       <div class="group"><h3>Data</h3><ul>
-        <li><b>Transform</b>Fills a template, picks a field or parses JSON.</li></ul></div>
+        <li><b>Transform</b>Fills a template, picks a field or parses JSON.</li>
+        <li><b>Database</b>Reads, adds or changes rows in SQLite, PostgreSQL or MySQL.</li></ul></div>
       <div class="group"><h3>Start and end</h3><ul>
         <li><b>Input</b>Takes the value you give the run.</li>
         <li><b>Output</b>Holds the result.</li></ul></div>
@@ -169,7 +171,7 @@
     <div class="trio">
       <div><h3>Your keys stay in Windows</h3><p>API keys are kept in Windows Credential Manager. They are never written to workflow files, and they are removed from run history.</p></div>
       <div><h3>Your files stay on your PC</h3><p>Workflows, history and document indexes are stored locally. They leave only when a step sends them to an AI provider or service you chose. Signing in shares your name and email, not your work.</p></div>
-      <div><h3>You approve what gets written</h3><p>Writing a file, or posting to Slack, Sheets or Notion, asks you first by default. File changes are shown line by line.</p></div>
+      <div><h3>You approve what gets written</h3><p>Writing a file, sending an email, changing a database, or posting to Slack, Sheets or Notion, asks you first by default. File changes are shown line by line.</p></div>
     </div>
   </div>
 </section>
@@ -181,8 +183,10 @@
       <div><h3>Building</h3><ul>
         <li>Drag-and-drop canvas with undo, copy and paste</li>
         <li>Describe a workflow in words and get a first draft</li>
-        <li>9 starter templates, from a chatbot to a team of agents</li>
+        <li>AI copilot that changes, explains and fixes your workflow; you review before it applies</li>
+        <li>12 starter templates, from a chatbot to a team of agents</li>
         <li>Save selected steps as a reusable component</li>
+        <li>Share workflows and components with your team through Git</li>
         <li>Turn selected steps into a sub-workflow</li>
         <li>Simple and Advanced modes</li>
         <li>Four color palettes, in light or dark</li>
@@ -200,6 +204,8 @@
         <li>Breakpoints with editable input</li>
         <li>Pinned outputs and Run from here</li>
         <li>Searchable history of your latest 500 runs</li>
+        <li>Cost overview by day, workflow and model, with a monthly budget alert</li>
+        <li>Audit log of approvals and changes</li>
         <li>Stop a run at any time</li></ul></div>
       <div><h3>Testing</h3><ul>
         <li>Test cases saved inside the workflow file</li>
@@ -209,15 +215,18 @@
       <div><h3>Automation</h3><ul>
         <li>Schedules by interval, or by day and time</li>
         <li>Local webhooks with access tokens</li>
+        <li>Start on a new email, file, Google Sheets row or Slack message</li>
         <li>Runs from the system tray with the window closed</li>
         <li>Option to start with Windows</li>
         <li>Pause everything with one switch</li>
-        <li>Command line: run, validate, export</li></ul></div>
+        <li>Command line: run, test, validate, export</li></ul></div>
       <div><h3>Code</h3><ul>
         <li>Python (LangGraph) export that runs on its own</li>
         <li>Python and JSON edits back to the canvas</li>
         <li>Split view of canvas and code</li>
-        <li>Run the exported script in a terminal</li></ul></div>
+        <li>Run the exported script in a terminal</li>
+        <li>Deploy as a web service or scheduled job, with Docker files</li>
+        <li>Use workflows as tools in other AI apps (MCP server)</li></ul></div>
       <div><h3>Workspace</h3><ul>
         <li>One project folder for canvas, code and files</li>
         <li>File explorer and tabbed editor</li>
@@ -248,10 +257,10 @@
       <a class="btn primary" data-download href="https://github.com/kashyapbinu/agentic-ide-app/releases/latest/download/Agentic-IDE-Setup.exe">Download for Windows</a>
       <dl>
         <dt>Version</dt><dd data-version>0.1.0</dd>
-        <dt>Download</dt><dd data-size>241 MB</dd>
+        <dt>Download</dt><dd data-size>242 MB</dd>
         <dt>Disk space</dt><dd>About 900 MB</dd>
         <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
-        <dt>SHA-256</dt><dd><code class="hash" data-sha>54638b8a018efe062c026a763b6fa20edb3e0db953367b33f5d1c1f0e8768f26</code></dd>
+        <dt>SHA-256</dt><dd><code class="hash" data-sha>dc7ca8173102d3d2859eacbc92339fc26307682d0ccc657d3ca49e4794245a89</code></dd>
       </dl>
     </div>
     <ol>
