@@ -12,6 +12,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,6 +21,7 @@
     <a class="brand" href="#main">Agentic IDE</a>
     <nav aria-label="Main">
       <a href="#product">Product</a>
+      <a href="#run">Running it</a>
       <a href="#nodes">Nodes</a>
       <a href="#features">All features</a>
       <a href="#faq">Questions</a>
@@ -34,24 +36,58 @@
     <div class="hero-text">
       <h1>Build AI workflows on a canvas, and keep the code</h1>
       <div>
-        <p>Agentic IDE is a Windows app for building AI agents. Connect the steps, run them on your own PC, and open the Python behind them whenever you want.</p>
+        <p>Agentic IDE is a Windows app for building AI agents. Connect the steps, run them on your own PC, and open the Python behind them whenever you want. Try a small one below.</p>
         <div class="actions">
           <a class="btn primary" data-download href="https://github.com/kashyapbinu/agentic-ide-app/releases/latest/download/Agentic-IDE-Setup.exe">Download for Windows</a>
-          <a class="btn" href="#product">See how it works</a>
+          <a class="btn" href="#product">See what it does</a>
         </div>
         <p class="facts">Version <span data-version>0.1.0</span>, <span data-size>242 MB</span>. Needs a Google sign-in, which is limited to invited testers for now.</p>
       </div>
     </div>
-    <picture class="hero-shot" style="display:block">
+    <div class="demo" id="demo" hidden>
+      <div class="stage">
+        <svg aria-hidden="true"></svg>
+        <ul aria-label="Steps of the sample workflow">
+          <li class="nd" data-node="ticket"><span class="kind">Input</span><b>New ticket</b><span class="state"></span></li>
+          <li class="nd" data-node="privacy"><span class="kind">Hide Personal Data</span><b>Hide personal data</b><span class="state"></span></li>
+          <li class="nd" data-node="route"><span class="kind">Decide</span><b>Urgent?</b><span class="state"></span><span class="outs"><i data-out="urgent">urgent</i><i data-out="else">else</i></span></li>
+          <li class="nd" data-node="writer"><span class="kind">AI Agent</span><b>Reply writer</b><span class="state"></span></li>
+          <li class="nd" data-node="review"><span class="kind">Human Approval</span><b>Manager OK</b><span class="state"></span><span class="outs"><i data-out="approved">approved</i><i data-out="rejected">rejected</i></span></li>
+          <li class="nd" data-node="sent"><span class="kind">Output</span><b>Send reply</b><span class="state"></span></li>
+          <li class="nd" data-node="queue"><span class="kind">Output</span><b>Normal queue</b><span class="state"></span></li>
+          <li class="nd" data-node="policy"><span class="kind">Knowledge Base</span><b>Refund policy</b><span class="state"></span></li>
+        </ul>
+      </div>
+      <form class="runbar">
+        <label for="demo-text">Customer message</label>
+        <input id="demo-text" autocomplete="off" maxlength="160" value="I was charged twice this month. My email is maya@example.com">
+        <button class="btn primary" type="submit">Run</button>
+        <button class="btn" type="button" data-sample="Do you ship to Norway? Call me on +44 20 7946 0958">Try a normal one</button>
+      </form>
+      <div class="result">
+        <p class="status"></p>
+        <p class="detail"></p>
+        <div class="decide" hidden><button class="btn primary small" type="button" data-answer="approved">Approve</button><button class="btn small" type="button" data-answer="rejected">Reject</button></div>
+      </div>
+      <p class="demo-note">This sample runs in your browser with a prepared AI reply. Nothing you type is sent anywhere.</p>
+    </div>
+  </div>
+</div>
+
+<section class="whole">
+  <div class="wrap">
+    <h2>The same workflow in the app</h2>
+    <p class="lead">Steps on the left, settings on the right, and the run below with its approval.</p>
+    <picture class="app-shot">
       <source media="(max-width: 600px)" srcset="assets/shots/canvas-phone.webp">
-      <img src="assets/shots/canvas.webp" width="2882" height="1802" fetchpriority="high" alt="A support workflow on the canvas. The AI has drafted a refund reply and the run is waiting for a person to approve it.">
+      <img src="assets/shots/canvas.webp" width="2882" height="1802" loading="lazy" alt="A support workflow on the canvas. The AI has drafted a refund reply and the run is waiting for a person to approve it.">
     </picture>
   </div>
 </div>
 
 <section id="product">
   <div class="wrap stack-gap">
-    <div class="duo">
+    <div class="sync">
       <div>
         <h2>The canvas and the Python stay in step</h2>
         <p class="lead">Every workflow is also a LangGraph script. Change the canvas and the code follows. Change the nodes or connections in the code, and the canvas can follow too.</p>
@@ -61,10 +97,115 @@
           <li><b>Workflows are plain JSON files,</b> so they work with Git.</li>
         </ul>
       </div>
-      <div class="shot"><img src="assets/shots/split.webp" width="2385" height="1114" loading="lazy" alt="Split view: the workflow canvas on the left and its generated Python on the right."></div>
+      <div class="codeview">
+        <div class="picker" hidden>
+          <button type="button" data-pick="ticket" aria-pressed="false"><span class="kind">Input</span><b>New ticket</b></button>
+          <button type="button" data-pick="privacy" aria-pressed="false"><span class="kind">Hide Personal Data</span><b>Hide personal data</b></button>
+          <button type="button" data-pick="route" aria-pressed="true"><span class="kind">Decide</span><b>Urgent?</b></button>
+          <button type="button" data-pick="writer" aria-pressed="false"><span class="kind">AI Agent</span><b>Reply writer</b></button>
+          <button type="button" data-pick="review" aria-pressed="false"><span class="kind">Human Approval</span><b>Manager OK</b></button>
+          <button type="button" data-pick="sent" aria-pressed="false"><span class="kind">Output</span><b>Send reply</b></button>
+          <button type="button" data-pick="queue" aria-pressed="false"><span class="kind">Output</span><b>Normal queue</b></button>
+        </div>
+        <div class="code">
+          <label class="rename" hidden>Rename this step <input id="rename" maxlength="32" autocomplete="off" value="Urgent?"></label>
+          <pre tabindex="0" aria-label="Python made from the sample workflow"><code><span class="blk">WORKFLOW_NAME = 'Support triage'
+EDGES = [
+    'ticket -&gt; privacy',
+    'privacy -&gt; route',
+    'route.urgent -&gt; writer',
+    'route.else -&gt; queue',
+    'writer -&gt; review',
+    'review.approved -&gt; sent',
+]</span>
+
+<span class="blk" data-code="ticket">@node('ticket', type='input', label='New ticket')
+async def ticket(state: State) -&gt; dict:
+    """New ticket."""
+    value = state["inputs"].get('message', '')
+    return {"outputs": {'ticket': value}}</span>
+
+<span class="blk" data-code="privacy">@node('privacy', type='pii_redact', label='Hide personal data')
+async def privacy(state: State) -&gt; dict:
+    """Hide personal data. Input from: ticket."""
+    text, found = redact_pii(render('{{input}}', state, ['ticket']), ['email', 'phone', 'card', 'iban', 'ssn', 'ip'],
+                             [], 'label')
+    return {"outputs": {'privacy': text}}</span>
+
+<span class="blk" data-code="route">@node('route', type='router', label='Urgent?', params={
+    'routes': ['urgent'],
+    'rules': [{'route': 'urgent', 'operator': 'contains', 'value': 'charged twice'}],
+})
+async def route(state: State) -&gt; dict:
+    """Urgent?. Input from: privacy."""
+    value = upstream_value(state, ['privacy'])
+    route = pick_route(render('{{input}}', state, ['privacy']), [{'route': 'urgent', 'operator': 'contains', 'value': 'charged twice'}])
+    return {"outputs": {'route': value}, "routes": {'route': route}}</span>
+
+<span class="blk" data-code="writer">@node('writer', type='agent', label='Reply writer', params={
+    'prompt': """Write a short, kind reply:
+
+{{input}}""",
+    'system': 'You are a support agent.',
+})
+async def writer(state: State) -&gt; dict:
+    """Reply writer. Input from: route."""
+    prompt = render('Write a short, kind reply:\n\n{{input}}', state, ['route'])
+    result = await ask_claude(
+        prompt,
+        system='You are a support agent.',
+        max_tokens=16000,
+        retries=2,
+        timeout=300.0,
+        max_steps=10,
+        models=['claude-opus-5-5', 'claude-sonnet-5-5'],
+        effort='medium',
+        api_key=os.environ.get('ANTHROPIC_API_KEY'),
+    )
+    output = result["text"]
+    return {"outputs": {'writer': output}}</span>
+
+<span class="blk" data-code="review">@node('review', type='approval', label='Manager OK', params={
+    'message': """Send this reply?
+
+{{input}}""",
+})
+async def review(state: State) -&gt; dict:
+    """Manager OK. Input from: writer."""
+    value = upstream_value(state, ['writer'])
+    decision = ask_human(render('Send this reply?\n\n{{input}}', state, ['writer']))
+    route = "approved" if decision["approved"] else "rejected"
+    return {"outputs": {'review': value}, "routes": {'review': route}}</span>
+
+<span class="blk" data-code="sent">@node('sent', type='output', label='Send reply')
+async def sent(state: State) -&gt; dict:
+    """Send reply. Input from: review."""
+    value = upstream_value(state, ['review'])
+    return {"outputs": {'sent': value}}</span>
+
+<span class="blk" data-code="queue">@node('queue', type='output', label='Normal queue')
+async def queue(state: State) -&gt; dict:
+    """Normal queue. Input from: route."""
+    value = upstream_value(state, ['route'])
+    return {"outputs": {'queue': value}}</span></code></pre>
+        </div>
+      </div>
     </div>
 
     <div class="duo flip">
+      <div>
+        <h2>Ask for a change in plain words</h2>
+        <p class="lead">The copilot edits the workflow you have open. It shows every step and setting it wants to change, and nothing happens until you apply it.</p>
+        <ul class="points">
+          <li><b>Start from a description</b> and get a first draft of the whole workflow.</li>
+          <li><b>Fix a failed run</b> with help from the error it stopped on.</li>
+          <li><b>Undo it all</b> in one step if you change your mind.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/shots/copilot.webp" width="2385" height="1114" loading="lazy" alt="The copilot panel proposing a new Slack step, with its settings and a warning to check before applying."></div>
+    </div>
+
+    <div class="duo">
       <div>
         <h2>Stop at any step and see what the AI was given</h2>
         <p class="lead">Nodes light up as they run, and each one shows its output, time, tokens and estimated cost.</p>
@@ -77,36 +218,93 @@
       <div class="shot"><img src="assets/shots/debugger.webp" width="2385" height="1406" loading="lazy" alt="A run paused at a breakpoint before the AI step, with the step's input open for editing."></div>
     </div>
 
-    <div class="duo">
+    <div class="duo flip">
       <div>
         <h2>Test a prompt before you trust it</h2>
         <p class="lead">Save example inputs with the workflow, say what a good answer looks like, and run them all after each change.</p>
         <ul class="points">
           <li><b>Check by rule, by JSON or by AI judge.</b></li>
           <li><b>Compare two runs</b> to see which cases were fixed and which broke.</li>
+          <li><b>Compare models</b> on the same cases before you pick one.</li>
         </ul>
       </div>
       <div class="shot"><img src="assets/shots/tests.webp" width="1726" height="1040" loading="lazy" alt="The Tests tab with two of two test cases passed."></div>
     </div>
+  </div>
+</section>
 
-    <div class="duo flip">
+<section id="run">
+  <div class="wrap">
+    <h2>Then put it to work</h2>
+    <div class="tabs" role="tablist" aria-label="Running workflows" hidden>
+      <button type="button" role="tab" id="tab-automate" aria-controls="p-automate" aria-selected="true">Automate</button>
+      <button type="button" role="tab" id="tab-costs" aria-controls="p-costs" aria-selected="false">Costs</button>
+      <button type="button" role="tab" id="tab-audit" aria-controls="p-audit" aria-selected="false">Audit log</button>
+      <button type="button" role="tab" id="tab-deploy" aria-controls="p-deploy" aria-selected="false">Deploy</button>
+      <button type="button" role="tab" id="tab-workspace" aria-controls="p-workspace" aria-selected="false">Workspace</button>
+    </div>
+    <div class="duo panel" id="p-automate">
       <div>
-        <h2>Let it run while you do something else</h2>
-        <p class="lead">Put a saved workflow on a schedule, or start it from another program on your PC.</p>
+        <h3>Let it run while you do something else</h3>
+        <p class="lead">Put a saved workflow on a schedule, or start it when something happens.</p>
         <ul class="points">
           <li><b>Schedules</b> run every few minutes, or on chosen days at a set time.</li>
-          <li><b>Local webhooks</b> each have their own access token.</li>
-          <li><b>The command line</b> runs, checks and exports workflows from scripts.</li>
+          <li><b>Events</b> start it on a new email, file, Google Sheets row or Slack message.</li>
+          <li><b>Local webhooks</b> let other programs on your PC start it, each with its own token.</li>
           <li><b>Notifications</b> tell you when a run fails or needs your approval.</li>
         </ul>
       </div>
       <div class="shot"><img src="assets/shots/automate.webp" width="1746" height="1040" loading="lazy" alt="Setting up a weekday schedule in the Automate tab."></div>
     </div>
-
-    <div class="duo">
+    <div class="duo panel" id="p-costs">
       <div>
-        <h2>A code editor and terminal are built in</h2>
-        <p class="lead">Open one project folder and the canvas, its code and the Workspace tab all share it. The canvas saves itself there, next to the scripts you write around it.</p>
+        <h3>See what your AI calls cost</h3>
+        <p class="lead">Estimated spend and tokens by day, by workflow and by model, from list prices.</p>
+        <ul class="points">
+          <li><b>Set a monthly budget</b> and get a warning before you reach it.</li>
+          <li><b>Models on your own PC</b> count as free.</li>
+          <li><b>Export the numbers</b> as CSV.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/shots/costs.webp" width="1746" height="1120" loading="lazy" alt="The cost overview with sample data: spend, tokens and AI calls for the last 30 days, with a bar for each day."></div>
+    </div>
+    <div class="duo panel" id="p-audit">
+      <div>
+        <h3>Know who approved what</h3>
+        <p class="lead">Approvals, rejections and changes are written down with the person, the time and their comment.</p>
+        <ul class="points">
+          <li><b>Kept for 400 days,</b> even if you clear the run history.</li>
+          <li><b>Checked for tampering,</b> so an edited or removed entry shows up.</li>
+          <li><b>Secrets appear by name only.</b></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/shots/audit.webp" width="1746" height="1120" loading="lazy" alt="The audit log listing one approved and one rejected reply, each with a comment."></div>
+    </div>
+    <div class="duo panel" id="p-deploy">
+      <div>
+        <h3>Move it off your PC when it is ready</h3>
+        <p class="lead">Turn a workflow into a project your team can host: a web service or a scheduled job, with Docker files.</p>
+        <ul class="points">
+          <li><b>It runs without the app,</b> and callers need a token.</li>
+          <li><b>Offer workflows as tools</b> to other AI apps through MCP.</li>
+          <li><b>The command line</b> runs, tests, checks and exports workflows from scripts.</li>
+        </ul>
+      </div>
+      <div class="shot"><pre class="term" tabindex="0" aria-label="Calling a deployed workflow"><code><i># start the web service</i>
+python service.py
+
+<i># call it from anywhere you allow</i>
+curl http://127.0.0.1:8000/run \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"inputs": {"question": "What is our return window?"}}'
+
+<b>{"status": "ok", "output": "30 days from delivery."}</b></code></pre></div>
+    </div>
+    <div class="duo panel" id="p-workspace">
+      <div>
+        <h3>A code editor and terminal are built in</h3>
+        <p class="lead">Open one project folder and the canvas, its code and the Workspace tab all share it.</p>
         <ul class="points">
           <li><b>Edit</b> with autocomplete, parameter hints and find in files.</li>
           <li><b>Run files</b> with F5, in PowerShell, Command Prompt or Git Bash.</li>
@@ -123,6 +321,10 @@
   <div class="wrap">
     <h2>23 nodes to build with</h2>
     <p class="lead">Drag them in and connect them. Simple mode shows the settings most people need. Advanced mode adds the rest.</p>
+    <div class="find" hidden>
+      <input type="search" id="find" placeholder="Search nodes, e.g. email" aria-label="Search nodes">
+      <p class="muted" role="status"></p>
+    </div>
     <div class="nodes">
       <div class="group"><h3>AI</h3><ul>
         <li><b>AI Agent</b>Does a task, calls the tools you connect, remembers a conversation, and answers in text or JSON. Agents can also lead other agents.</li></ul></div>
@@ -199,7 +401,7 @@
         <li>Web search and page reading with Claude models</li>
         <li>Fallback models, across providers</li></ul></div>
       <div><h3>Running and debugging</h3><ul>
-        <li>Live status on every node</li>
+        <li>Live status on every node, and approvals with a comment</li>
         <li>Output, time, tokens and estimated cost per step</li>
         <li>Breakpoints with editable input</li>
         <li>Pinned outputs and Run from here</li>
@@ -211,6 +413,7 @@
         <li>Test cases saved inside the workflow file</li>
         <li>Text rules, pattern and JSON checks</li>
         <li>AI judge with your own criteria</li>
+        <li>Compare several AI models on the same test cases</li>
         <li>Scores, and a comparison between two runs</li></ul></div>
       <div><h3>Automation</h3><ul>
         <li>Schedules by interval, or by day and time</li>
