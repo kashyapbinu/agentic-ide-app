@@ -57,7 +57,14 @@
     decide.hidden = !ask;
     replay($(".detail", box), "fresh");
   }
-  const mark = (id, cls, label) => { node(id).className = `nd ${cls}`; $(".state", node(id)).textContent = label; };
+  const lanes = $$(".lanes i", stage);
+  const LANE = { ticket: 0, privacy: 1, route: 2, writer: 3, queue: 3, review: 4, sent: 5 };
+  const mark = (id, cls, label) => {
+    node(id).className = `nd ${cls}`;
+    $(".state", node(id)).textContent = label;
+    if (cls === "running" || cls === "waiting") lanes.forEach((l, i) => { if (id in LANE) l.classList.toggle("lit", i === LANE[id]); });
+    if (id === "review" && cls === "ok") lanes[LANE.review].classList.remove("lit"); // answered
+  };
   const STEPS = ["ticket", "privacy", "route", "writer", "review", "sent", "queue", "policy"];
   let current = 0; // a newer run makes the older one stop
 
@@ -70,6 +77,7 @@
     const step = async (id, ms, status, detail) => { mark(id, "running", "running"); say(status, detail); await wait(ms); mark(id, "ok", "ok"); };
     const follow = async (from, to, out) => { if (out) $(`[data-out=${out}]`, node(from)).classList.add("on"); flows[`${from}-${to}`][1].classList.add("on"); await wait(480); };
     STEPS.forEach((id) => mark(id, "", ""));
+    lanes.forEach((l) => l.classList.remove("lit"));
     $$(".on", stage).forEach((el) => el.classList.remove("on"));
     const message = text.value.trim() || text.defaultValue;
     text.value = message;
@@ -82,6 +90,7 @@
       const urgent = clean.toLowerCase().includes("charged twice");
       await step("route", 800, "Urgent?", 'The rule: the message contains "charged twice".');
       if (!urgent) {
+        lanes.forEach((l) => l.classList.remove("lit"));
         ["writer", "review", "sent", "policy"].forEach((id) => mark(id, "skipped", ""));
         await follow("route", "queue", "else");
         mark("queue", "ok", "ok");
