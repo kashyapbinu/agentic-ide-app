@@ -41,7 +41,7 @@
           <a class="btn primary" data-download href="https://github.com/kashyapbinu/agentic-ide-app/releases/latest/download/Agentic-IDE-Setup.exe">Download for Windows</a>
           <a class="btn" href="#product">See what it does</a>
         </div>
-        <p class="facts">Version <span data-version>0.1.0</span>, <span data-size>242 MB</span>. Needs a Google sign-in, which is limited to invited testers for now.</p>
+        <p class="facts">Version <span data-version>0.1.1</span>, <span data-size>250 MB</span>. Needs a Google sign-in, which is limited to invited testers for now.</p>
       </div>
     </div>
     <div class="demo" id="demo" hidden>
@@ -307,9 +307,10 @@ curl http://127.0.0.1:8000/run \
         <h3>A code editor and terminal are built in</h3>
         <p class="lead">Open one project folder and the canvas, its code and the Workspace tab all share it.</p>
         <ul class="points">
-          <li><b>Edit</b> with autocomplete, parameter hints and find in files.</li>
+          <li><b>Edit</b> with autocomplete, find in files, and mistakes in Python underlined as you type.</li>
+          <li><b>Look at</b> Markdown, pictures, PDFs and CSV tables without leaving the app.</li>
           <li><b>Run files</b> with F5, in PowerShell, Command Prompt or Git Bash.</li>
-          <li><b>Review and commit</b> your changes with Git.</li>
+          <li><b>Commit, push and pull</b> with Git, and see who changed a line.</li>
           <li><b>Start Claude Code</b> in the folder with one button, if you have it installed.</li>
         </ul>
       </div>
@@ -320,7 +321,7 @@ curl http://127.0.0.1:8000/run \
 
 <section id="nodes">
   <div class="wrap">
-    <h2>23 nodes to build with</h2>
+    <h2>32 nodes to build with</h2>
     <p class="lead">Drag them in and connect them. Simple mode shows the settings most people need. Advanced mode adds the rest.</p>
     <div class="find" hidden>
       <input type="search" id="find" placeholder="Search nodes, e.g. email" aria-label="Search nodes">
@@ -328,7 +329,11 @@ curl http://127.0.0.1:8000/run \
     </div>
     <div class="nodes">
       <div class="group"><h3>AI</h3><ul>
-        <li><b>AI Agent</b>Does a task, calls the tools you connect, remembers a conversation, and answers in text or JSON. Agents can also lead other agents.</li></ul></div>
+        <li><b>AI Agent</b>Does a task, calls the tools you connect, remembers a conversation, and answers in text or JSON. Agents can also lead other agents.</li>
+        <li><b>Extract Data</b>Pulls the fields you name out of an email, an invoice or any other text.</li>
+        <li><b>Read Image</b>Reads the text of a receipt or screenshot, or describes a picture.</li>
+        <li><b>Transcribe Audio</b>Turns a recording into text, with OpenAI, Gemini or a compatible service.</li>
+        <li><b>Generate Image</b>Makes a picture from a description and saves it in a folder.</li></ul></div>
       <div class="group"><h3>Knowledge (RAG)</h3><ul>
         <li><b>Knowledge Base</b>Finds the relevant passages in a folder, web pages, Notion, GitHub, Google Drive, OneDrive or SharePoint, by keyword, by meaning or both.</li></ul></div>
       <div class="group"><h3>Tools</h3><ul>
@@ -339,12 +344,16 @@ curl http://127.0.0.1:8000/run \
       <div class="group"><h3>Logic</h3><ul>
         <li><b>Decide</b>Picks a path by rules, or lets the AI choose.</li>
         <li><b>Loop</b>Repeats for each item, or until a condition is met.</li>
+        <li><b>Wait</b>Pauses for some time, or until a time of day.</li>
         <li><b>Sub-workflow</b>Runs another saved workflow as one step.</li></ul></div>
       <div class="group"><h3>Human</h3><ul>
-        <li><b>Human Approval</b>Pauses until a person approves or rejects.</li></ul></div>
+        <li><b>Human Approval</b>Pauses until a person approves or rejects.</li>
+        <li><b>Ask a Person</b>Asks a question; the typed or picked answer goes to the next step.</li></ul></div>
       <div class="group"><h3>Files</h3><ul>
         <li><b>Read File</b>Opens text, PDF and Word files from your PC, GitHub, Google Drive, OneDrive or SharePoint.</li>
-        <li><b>Write File</b>Shows you the change before saving it.</li></ul></div>
+        <li><b>Write File</b>Shows you the change before saving it.</li>
+        <li><b>Excel / CSV</b>Reads rows, adds rows or creates a file.</li>
+        <li><b>Create Document</b>Makes a Word or PDF file from text, or fills in a Word template.</li></ul></div>
       <div class="group"><h3>Apps</h3><ul>
         <li><b>Email</b>Reads, answers, sends or drafts emails in Gmail, Outlook or any other mailbox.</li>
         <li><b>Slack</b>Posts to a channel or reads its latest messages.</li>
@@ -356,6 +365,7 @@ curl http://127.0.0.1:8000/run \
         <li><b>Budget Limit</b>Changes path or stops when a run has spent too much.</li></ul></div>
       <div class="group"><h3>Data</h3><ul>
         <li><b>Transform</b>Fills a template, picks a field or parses JSON.</li>
+        <li><b>List Tools</b>Filters, sorts, groups or adds up a list, and removes duplicates.</li>
         <li><b>Database</b>Reads, adds or changes rows in SQLite, PostgreSQL or MySQL.</li></ul></div>
       <div class="group"><h3>Start and end</h3><ul>
         <li><b>Input</b>Takes the value you give the run.</li>
@@ -435,8 +445,12 @@ curl http://127.0.0.1:8000/run \
         <li>One project folder for canvas, code and files</li>
         <li>File explorer and tabbed editor</li>
         <li>Autocomplete for Python, JavaScript, TypeScript, CSS and HTML</li>
+        <li>Python problems listed in plain words, with quick fixes, go to definition, rename in all files</li>
+        <li>Formatting for Python, JavaScript, TypeScript, JSON, CSS, HTML, Markdown and YAML</li>
+        <li>Previews for Markdown, pictures, PDF and CSV</li>
         <li>Find in files, with regex</li>
-        <li>Git changes, side-by-side diff, stage and commit</li>
+        <li>Git changes, side-by-side diff, commit, branches, pull and push</li>
+        <li>Python environments and packages per folder</li>
         <li>Multiple terminals</li></ul></div>
       <div><h3>Knowledge</h3><ul>
         <li>PDF, Word, text and web pages</li>
@@ -460,11 +474,11 @@ curl http://127.0.0.1:8000/run \
       <p style="margin:18px 0 28px;font-size:18px">One installer with everything the app needs, for 64-bit Windows.</p>
       <a class="btn primary" data-download href="https://github.com/kashyapbinu/agentic-ide-app/releases/latest/download/Agentic-IDE-Setup.exe">Download for Windows</a>
       <dl>
-        <dt>Version</dt><dd data-version>0.1.0</dd>
-        <dt>Download</dt><dd data-size>242 MB</dd>
+        <dt>Version</dt><dd data-version>0.1.1</dd>
+        <dt>Download</dt><dd data-size>250 MB</dd>
         <dt>Disk space</dt><dd>About 900 MB</dd>
         <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
-        <dt>SHA-256</dt><dd><code class="hash" data-sha>dc7ca8173102d3d2859eacbc92339fc26307682d0ccc657d3ca49e4794245a89</code></dd>
+        <dt>SHA-256</dt><dd><code class="hash" data-sha>5e64f6b74ec794931790e3d8ca05031b502ac9c2dde9e0179808aef33a019ef0</code></dd>
       </dl>
     </div>
     <ol>
