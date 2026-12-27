@@ -76,15 +76,26 @@
 </div>
 
 <section class="whole">
-  <div class="wrap">
-    <h2>The same workflow in the app</h2>
-    <p class="lead">Steps on the left, settings on the right, and the run below with its approval.</p>
-    <picture class="app-shot">
-      <source media="(max-width: 600px)" srcset="assets/shots/canvas-phone.webp">
-      <img src="assets/shots/canvas.webp" width="2882" height="1802" loading="lazy" alt="A support workflow on the canvas. The AI has drafted a refund reply and the run is waiting for a person to approve it.">
-    </picture>
+  <div class="tour">
+    <div class="wrap">
+      <div class="tour-text">
+        <h2>The same workflow in the app</h2>
+        <p class="lead">Steps on the left, settings on the right, and the run below with its approval.</p>
+        <ol class="stops" hidden>
+          <li><button type="button" aria-pressed="true"><b>One window</b><span>Build, run and check a workflow in the same place.</span></button></li>
+          <li><button type="button" aria-pressed="false"><b>Pick a step</b><span>Drag it in from the library, or search by name.</span></button></li>
+          <li><button type="button" aria-pressed="false"><b>Connect it</b><span>Each step shows its status while the workflow runs.</span></button></li>
+          <li><button type="button" aria-pressed="false"><b>Fill in a form</b><span>Say what the AI should do and choose its model.</span></button></li>
+          <li><button type="button" aria-pressed="false"><b>Approve the reply</b><span>The run waits here until you answer.</span></button></li>
+        </ol>
+      </div>
+      <picture class="app-shot">
+        <source media="(max-width: 600px)" srcset="assets/shots/canvas-phone.webp">
+        <img src="assets/shots/canvas.webp" width="2882" height="1802" loading="lazy" alt="A support workflow on the canvas. The AI has drafted a refund reply and the run is waiting for a person to approve it.">
+      </picture>
+    </div>
   </div>
-</div>
+</section>
 
 <section id="product">
   <div class="wrap stack-gap">
@@ -203,7 +214,18 @@ async def queue(state: State) -&gt; dict:
           <li><b>Undo it all</b> in one step if you change your mind.</li>
         </ul>
       </div>
-      <div class="shot"><img src="assets/shots/copilot.webp" width="2385" height="1114" loading="lazy" alt="The copilot panel proposing a new Slack step, with its settings and a warning to check before applying."></div>
+      <div>
+        <div class="shot" id="copilot-shot"><img src="assets/shots/copilot.webp" width="2385" height="1114" loading="lazy" alt="The copilot panel proposing a new Slack step, with its settings and a warning to check before applying."></div>
+        <div class="pilot" id="pilot" hidden>
+          <ol class="mini" aria-label="Steps of the open workflow"></ol>
+          <div class="ask-ai">
+            <p class="kind">Ask the copilot</p>
+            <div class="asks"></div>
+            <div class="proposal" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="demo-note" id="pilot-note" hidden>Three prepared requests. In the app you type your own.</p>
+      </div>
     </div>
 
     <div class="duo">
@@ -381,6 +403,18 @@ curl http://127.0.0.1:8000/run \
     <ul class="providers">
       <li>Anthropic Claude</li><li>OpenAI</li><li>Google Gemini</li><li>Mistral</li><li>Groq</li><li>DeepSeek</li><li>xAI Grok</li><li>OpenRouter</li><li>Together AI</li><li>Fireworks AI</li><li>Cerebras</li><li>Ollama (local)</li><li>LM Studio (local)</li><li>Any OpenAI-compatible server</li>
     </ul>
+    <div class="fallback" id="fallback" hidden>
+      <div>
+        <h3>Switch one off and see who answers</h3>
+        <p class="muted">A step tries its models in order.</p>
+      </div>
+      <ol class="chain">
+        <li><button type="button" aria-pressed="true"><span class="kind">First choice</span><b>Anthropic Claude</b><span class="state"></span></button></li>
+        <li><button type="button" aria-pressed="true"><span class="kind">Fallback 1</span><b>Google Gemini</b><span class="state"></span></button></li>
+        <li><button type="button" aria-pressed="true"><span class="kind">Fallback 2</span><b>Ollama (local)</b><span class="state"></span></button></li>
+      </ol>
+      <p class="verdict" role="status"></p>
+    </div>
     <div class="trio">
       <div><h3>Your keys stay in Windows</h3><p>API keys are kept in Windows Credential Manager. They are never written to workflow files, and they are removed from run history.</p></div>
       <div><h3>Your files stay on your PC</h3><p>Workflows, history and document indexes are stored locally. They leave only when a step sends them to an AI provider or service you chose. Signing in shares your name and email, not your work.</p></div>

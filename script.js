@@ -145,6 +145,177 @@
   }, { threshold: 0.3 });
   seen.observe(stage);
 
+  // ---------- connection lines behind the page ----------
+  const wires = document.createElement("canvas");
+  wires.className = "wires";
+  wires.setAttribute("aria-hidden", "true");
+  document.body.prepend(wires);
+  const pen = wires.getContext("2d");
+  // Each bundle runs down the page and crosses to its next place (a part of the page's width) every SPAN pixels.
+  const BUNDLES = [[.02, .3, .04, .55, .01, .22], [.6, .93, .7, .97, .5, .9], [.97, .62, .99, .35, .95, .7]];
+  const SPAN = 820, LINES = 9, GAP = 13;
+  const mouse = { x: -999, y: -999 };
+  let W = 0, H = 0, queued = false;
+  function wireX(places, line, y) {
+    const at = (y - line * 24) / SPAN, k = Math.floor(at), n = places.length;
+    const t = Math.min(1, Math.max(0, (at - k - .3) / .7)), ease = t * t * (3 - 2 * t);
+    const from = places[((k % n) + n) % n], to = places[(((k + 1) % n) + n) % n];
+    return (from + (to - from) * ease) * W + (line - LINES / 2) * GAP;
+  }
+  function draw(now) {
+    const top = scrollY * (calm.matches ? 1 : .6); // slower than the page, so it sits further back
+    pen.clearRect(0, 0, W, H);
+    const trace = (places, line, y1, y2) => {
+      pen.beginPath();
+      for (let y = y1; y < y2; y += 16) pen.lineTo(wireX(places, line, y + top), y);
+      pen.lineTo(wireX(places, line, y2 + top), y2);
+      pen.stroke();
+    };
+    const light = pen.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 260);
+    light.addColorStop(0, "rgba(255,255,255,.42)");
+    light.addColorStop(1, `rgba(255,255,255,${W < 760 ? .09 : .13})`);
+    pen.lineWidth = 1;
+    pen.strokeStyle = light;
+    const bundles = W < 760 ? BUNDLES.slice(1) : BUNDLES;
+    for (const b of bundles) for (let i = 0; i < LINES; i++) trace(b, i, 0, H);
+    if (calm.matches) return;
+    pen.lineWidth = 1.5;
+    bundles.forEach((b, n) => {
+      for (let i = n; i < LINES; i += 3) { // a few lines carry a pulse
+        const y = ((now * (.09 + i * .012) + i * 517 + n * 293) % (H + 500)) - 120;
+        for (let part = 0; part < 6; part++) { // the tail fades out
+          pen.strokeStyle = `rgba(255,255,255,${.08 + part * .1})`;
+          trace(b, i, y + part * 18, y + part * 18 + 18);
+        }
+      }
+    });
+  }
+  const redraw = () => { if (!queued) { queued = true; requestAnimationFrame((now) => { queued = false; draw(now); }); } };
+  function fit() {
+    const sharp = Math.min(devicePixelRatio || 1, 2);
+    W = wires.clientWidth; H = wires.clientHeight;
+    wires.width = W * sharp; wires.height = H * sharp;
+    pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+    redraw();
+  }
+  new ResizeObserver(fit).observe(wires);
+  addEventListener("scroll", redraw, { passive: true });
+  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mouse.x = e.clientX; mouse.y = e.clientY; redraw(); } }, { passive: true });
+  calm.addEventListener("change", redraw);
+  setInterval(() => { if (!document.hidden && !calm.matches) redraw(); }, 33); // 30 pictures a second is plenty
+
+  // ---------- a tour of the app window ----------
+  const tour = $(".tour");
+  const shot = $(".app-shot img", tour);
+  const stops = $$(".stops button", tour);
+  // zoom, and the middle of the view as a part of the picture's width and height
+  const VIEWS = [[1, .5, .5], [2.1, .09, .3], [1.6, .47, .37], [2.1, .9, .2], [1.6, .47, .84]];
+  const roomy = matchMedia("(min-width: 1001px) and (min-height: 640px)");
+  const wide = matchMedia("(min-width: 1001px)");
+  let stop = 0;
+  $(".stops", tour).hidden = false;
+  function look(i) {
+    stop = i;
+    const [zoom, x, y] = VIEWS[wide.matches ? i : 0];
+    const shift = (at) => Math.min(0, Math.max(1 - zoom, .5 - zoom * at)) * 100;
+    shot.style.transform = zoom === 1 ? "" : `translate(${shift(x)}%, ${shift(y)}%) scale(${zoom})`;
+    stops.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+  }
+  const pinned = () => tour.classList.contains("pinned");
+  const track = () => tour.offsetHeight - innerHeight + 68; // how far the page scrolls while the picture stays
+  function follow() {
+    if (!pinned()) return;
+    const done = (68 - tour.getBoundingClientRect().top) / track();
+    const i = Math.min(stops.length - 1, Math.max(0, Math.floor(done * stops.length)));
+    if (i !== stop) look(i);
+  }
+  const setPin = () => { tour.classList.toggle("pinned", roomy.matches && !calm.matches); look(stop); follow(); };
+  for (const q of [roomy, wide, calm]) q.addEventListener("change", setPin);
+  addEventListener("scroll", follow, { passive: true });
+  stops.forEach((b, i) => b.addEventListener("click", () => {
+    if (!pinned()) return look(i);
+    scrollTo({ top: tour.getBoundingClientRect().top + scrollY - 68 + track() * (i + .5) / stops.length, behavior: "smooth" });
+  }));
+  setPin();
+
+  // ---------- the copilot ----------
+  const el = (tag, cls, ...inside) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inside); return e; };
+  const pilot = $("#pilot"), mini = $(".mini", pilot), proposal = $(".proposal", pilot);
+  const BASE = [["AI Agent", "Reply writer"], ["Human Approval", "Manager OK"], ["Output", "Send reply"]];
+  const ASKS = [
+    { ask: "Post every approved reply to our #support channel", says: "Adds a Slack step after the approval, so the team sees every reply that goes out.", at: 2, step: ["Slack", "Tell the team"], field: "Channel", to: "#support" },
+    { ask: "Don't send anything before 9 in the morning", says: "Adds a Wait step, so approved replies go out at 9:00.", at: 2, step: ["Wait", "Until morning"], field: "Until", to: "09:00" },
+    { ask: "Make the replies sound less formal", says: "Changes the instructions of Reply writer. No steps are added.", at: 0, field: "Role / instructions", from: "You are a support agent.", to: "You are a friendly support agent. Write the way people talk." },
+  ];
+  $("#copilot-shot").hidden = true;
+  pilot.hidden = $("#pilot-note").hidden = false;
+  let asked = null;
+  function steps(state) { // "" | planned | applied
+    const rows = BASE.map(([kind, name]) => ({ kind, name }));
+    if (asked && state) {
+      const note = state === "applied" ? (asked.step ? "added" : "changed") : asked.step ? "new step" : "will change";
+      if (asked.step) rows.splice(asked.at, 0, { kind: asked.step[0], name: asked.step[1], note });
+      else rows[asked.at].note = note;
+    }
+    mini.replaceChildren(...rows.map((r) => el("li", `nd ${r.note ? `${state} fresh` : ""}`, el("span", "kind", r.kind), el("b", "", r.name), el("span", "state", r.note || ""))));
+  }
+  const press = (label, cls, act) => { const b = el("button", `btn small ${cls}`, label); b.type = "button"; b.addEventListener("click", act); return b; };
+  function propose(focus) {
+    steps("planned");
+    const value = el("dd", "", ...(asked.from ? [el("del", "", asked.from)] : []), asked.to);
+    const apply = press("Apply", "primary", () => {
+      steps("applied");
+      const undo = press("Undo", "", () => propose(true));
+      proposal.replaceChildren(el("p", "fresh", "Applied. One undo takes it all back."), el("div", "actions", undo));
+      undo.focus({ preventScroll: true });
+    });
+    proposal.replaceChildren(el("div", "fresh", el("p", "", asked.says), el("dl", "", el("dt", "", asked.field), value), apply));
+    if (focus) apply.focus({ preventScroll: true });
+  }
+  ASKS.forEach((a) => {
+    const b = el("button", "", a.ask);
+    b.type = "button";
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => { asked = a; $$(".asks button", pilot).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); propose(); });
+    $(".asks", pilot).append(b);
+  });
+  steps("");
+  proposal.append(el("p", "muted", "Choose a request to see what it would change."));
+
+  // ---------- fallbacks ----------
+  const fallback = $("#fallback"), chain = $$(".chain li", fallback);
+  fallback.hidden = false;
+  function tryChain() {
+    const on = chain.map((li) => $("button", li).getAttribute("aria-pressed") === "true");
+    const winner = on.indexOf(true);
+    chain.forEach((li, i) => {
+      li.classList.toggle("reached", winner < 0 || i <= winner);
+      li.classList.toggle("answers", i === winner);
+      $(".state", li).textContent = !on[i] ? "down" : i === winner ? "answers" : "ready";
+    });
+    const name = (i) => $("b", chain[i]).textContent;
+    $(".verdict", fallback).textContent = winner < 0 ? "Nobody is left to answer, so the step stops with an error."
+      : winner ? `${name(winner)} answers, and the workflow carries on.` : `${name(0)} answers. The others are only used if it fails.`;
+  }
+  chain.forEach((li) => $("button", li).addEventListener("click", (e) => {
+    const b = e.currentTarget;
+    b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+    tryChain();
+  }));
+  tryChain();
+
+  // ---------- the terminal: one element per line, so CSS can play them ----------
+  const term = $(".term code");
+  const lines = [[]];
+  for (const n of [...term.childNodes]) {
+    n.textContent.split("\n").forEach((part, i) => {
+      if (i) lines.push([]);
+      if (part) lines.at(-1).push(n.nodeType === 1 ? el(n.localName, "", part) : part);
+    });
+  }
+  term.replaceChildren(...lines.map((parts, i) => { const l = el("span", "ln", ...parts); l.style.setProperty("--i", i); return l; }));
+  term.lastChild.classList.add("last");
+
   // ---------- code that follows the canvas ----------
   const view = $(".codeview");
   const pre = $("pre", view);

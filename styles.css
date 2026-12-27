@@ -58,7 +58,7 @@ section { padding-block: clamp(64px, 8vw, 120px); border-bottom: 1px solid var(-
 .shot { border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; background: #000; }
 .duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .duo.flip { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
-.duo.flip > .shot { order: -1; }
+.duo.flip > :last-child { order: -1; }
 .points { margin-top: 28px; }
 .points li { padding: 13px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 16px; }
 .points b { color: var(--strong); font-weight: 600; }
@@ -121,7 +121,7 @@ footer span { margin-right: auto; }
   .nodes { columns: 2; }
   .all, .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .duo, .duo.flip, .install, .faq { grid-template-columns: minmax(0, 1fr); }
-  .duo.flip > .shot { order: 0; }
+  .duo.flip > :last-child { order: 0; }
 }
 @media (max-width: 760px) {
   .top nav { display: none; }
@@ -264,15 +264,84 @@ summary::after { transition: transform .3s var(--ease); }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
   /* pictures settle into place as they are scrolled in; plain CSS, so nothing can stay hidden */
   @supports (animation-timeline: view()) {
-    .app-shot { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-    .stack-gap .shot, .codeview { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 65%; }
-    @keyframes grow { from { transform: scale(.93); opacity: .35; } }
+    .stack-gap .shot, .pilot, .codeview { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 65%; }
+    /* list lines draw themselves, and the install steps tick over, as you reach them */
+    .points li { border-top-color: transparent; background: linear-gradient(var(--border-strong), var(--border-strong)) 0 0 / 100% 1px no-repeat border-box; animation: draw linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+    .install ol li::before { animation: fill linear both; animation-timeline: view(); animation-range: cover 25% cover 40%; }
+    @keyframes draw { from { background-size: 0 1px; } }
+    @keyframes fill { to { background: #000; color: #fff; } }
     @keyframes arrive { from { transform: translateY(48px); opacity: .25; } }
   }
 }
 
+/* connection lines behind the page (script.js draws them); everything with small text on it stays solid */
+.wires { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.pilot, .fallback .chain button, .providers li, .tabs, .actions .btn:not(.primary):not(:hover), .runbar .btn:not(.primary):not(:hover) { background-color: var(--bg); }
+/* the lines fade out behind text, so it stays easy to read */
+:is(.hero-text, .sync, .duo, .all, .trio, .faq, .fallback) > :is(h1, h2, div:not(.shot, .codeview)), :is(#nodes, #run, #providers, #features) .wrap > :is(h2, .lead), .tour-text, .facts, .demo-note, .verdict, footer .wrap { background-color: rgb(0 0 0 / .82); box-shadow: 0 0 22px 16px rgb(0 0 0 / .82); }
+
+/* the tour: the picture stays put while the page scrolls, and the view moves over it (script.js adds .pinned) */
+.tour .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.tour h2 { font-size: clamp(28px, 2.7vw, 38px); }
+.tour .lead { font-size: 17px; margin-top: 12px; }
+.tour .app-shot { margin-top: 0; margin-right: calc(-1 * clamp(0px, (100vw - 1240px) / 2 - 24px, 160px)); }
+.tour .app-shot img { width: 100%; transform-origin: 0 0; transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
+.whole:has(.pinned) { padding-block: 0; }
+.tour.pinned { height: 340vh; }
+.tour.pinned .wrap { position: sticky; top: 68px; height: calc(100vh - 68px); }
+.stops { margin: 22px 0 0; padding: 0; list-style: none; }
+.stops button { display: block; width: 100%; padding: 11px 0 11px 18px; text-align: left; color: var(--muted); background: none; border: 0; border-left: 2px solid var(--border); cursor: pointer; transition: border-color .3s, color .3s; }
+.stops b { font-weight: 500; }
+.stops button:hover, .stops [aria-pressed=true] { color: #fff; }
+.stops [aria-pressed=true] { border-color: #fff; }
+.stops span { display: block; font-size: 15px; line-height: 1.45; color: var(--muted); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s var(--ease), opacity .3s; }
+.stops [aria-pressed=true] span { max-height: 4.5em; opacity: 1; }
+
+/* the copilot */
+.pilot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); min-height: 500px; border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; }
+.mini { margin: 0; padding: 24px; list-style: none; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; }
+.mini .nd + .nd { margin-top: 30px; }
+.mini .nd + .nd::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 1px); height: 30px; border-left: 1.5px solid #4a4a4a; }
+.mini .nd.planned { border: 1px dashed #fff; }
+.mini .nd.applied { border-color: #fff; }
+.mini .state:empty { display: none; }
+.ask-ai { padding: 24px; background: var(--surface); }
+.asks { display: grid; gap: 8px; margin-top: 10px; }
+.asks button { text-align: left; font-size: 15px; line-height: 1.4; color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 10px; padding: 11px 14px; cursor: pointer; transition: border-color .2s; }
+.asks button:hover { border-color: #777; }
+.asks [aria-pressed=true] { border-color: #fff; color: #fff; }
+.proposal { margin-top: 20px; font-size: 15px; }
+.proposal dl { margin: 12px 0 18px; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: 10px; }
+.proposal dt { color: var(--muted); font-size: 13px; }
+.proposal dd { margin: 2px 0 0; font: 14px/1.5 var(--mono); color: #fff; overflow-wrap: anywhere; }
+.proposal del { color: var(--muted); margin-right: 10px; }
+
+/* fallbacks */
+.fallback { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 18px clamp(28px, 4vw, 56px); align-items: center; margin-top: 56px; }
+.chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin: 0; padding: 0; list-style: none; }
+.chain li { position: relative; }
+.chain li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 36px; height: 2px; background: #fff; transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s ease-in-out; }
+.chain li.reached::before { transform: scaleX(1); }
+.chain button { display: block; width: 100%; padding: 14px 18px; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; cursor: pointer; transition: border-color .25s, background .25s, color .25s; }
+.chain button:hover { border-color: #777; }
+.chain b { display: block; font-weight: 500; }
+.chain .state { display: block; font-size: 13px; color: var(--muted); }
+.chain [aria-pressed=false] { border-style: dashed; color: var(--muted); }
+.chain [aria-pressed=false] b { text-decoration: line-through; }
+.chain .answers button { background: #fff; border-color: #fff; color: #000; }
+.chain .answers :is(.kind, .state) { color: #555; }
+.verdict { grid-column: 2; color: var(--strong); min-height: 1.55em; }
+
+/* the terminal plays when its tab opens */
+.term .ln { display: block; min-height: 1.75em; }
+.shown .term .ln { animation: line .25s both; animation-delay: calc(var(--i) * 90ms); }
+.shown .term .ln.last { animation-delay: calc(var(--i) * 90ms + 700ms); }
+@keyframes line { from { opacity: 0; } }
+
 @media (max-width: 1000px) {
-  .sync { grid-template-columns: minmax(0, 1fr); }
+  .sync, .tour .wrap, .fallback { grid-template-columns: minmax(0, 1fr); }
+  .stops { display: none; }
+  .verdict { grid-column: auto; }
   .stage { max-width: 560px; margin-inline: auto; padding-block: 0; }
   .lanes { display: none; }
   .stage ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 28px; }
@@ -291,6 +360,11 @@ summary::after { transition: transform .3s var(--ease); }
   .result .detail { grid-row: auto; }
   .result .decide { grid-area: auto; margin-top: 10px; }
   .codeview { flex-direction: column; height: 600px; }
+  .pilot { grid-template-columns: minmax(0, 1fr); }
+  .mini { border-right: 0; border-bottom: 1px solid var(--border); }
+  .chain { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .chain li + li::before { right: auto; left: 50%; top: -24px; width: 2px; height: 24px; transform: scaleY(0); transform-origin: 50% 0; }
+  .chain li.reached::before { transform: scaleY(1); }
   .picker { display: flex; flex: none; gap: 10px; border-right: 0; border-bottom: 1px solid var(--border); }
   .picker button { flex: 0 0 auto; width: auto; }
   .picker button + button { margin-top: 0; }
