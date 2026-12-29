@@ -100,6 +100,7 @@ section { padding-block: clamp(64px, 8vw, 120px); border-bottom: 1px solid var(-
 .install ol li:first-child { border-top: 0; padding-top: 0; }
 .install ol li::before { content: counter(s); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #000; color: #000; display: grid; place-items: center; font-weight: 600; font-size: 15px; }
 .install ol p { font-size: 16px; }
+.install .linux { margin: 48px 0 8px; font-size: 24px; }
 .hash { display: block; font-size: 13px; }
 
 details { border-top: 1px solid var(--border-strong); }
