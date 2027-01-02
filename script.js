@@ -238,7 +238,7 @@
   }));
   setPin();
 
-  // ---------- the copilot ----------
+  // ---------- Sidekick ----------
   const el = (tag, cls, ...inside) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inside); return e; };
   const pilot = $("#pilot"), mini = $(".mini", pilot), proposal = $(".proposal", pilot);
   const BASE = [["AI Agent", "Reply writer"], ["Human Approval", "Manager OK"], ["Output", "Send reply"]];
@@ -247,7 +247,7 @@
     { ask: "Don't send anything before 9 in the morning", says: "Adds a Wait step, so approved replies go out at 9:00.", at: 2, step: ["Wait", "Until morning"], field: "Until", to: "09:00" },
     { ask: "Make the replies sound less formal", says: "Changes the instructions of Reply writer. No steps are added.", at: 0, field: "Role / instructions", from: "You are a support agent.", to: "You are a friendly support agent. Write the way people talk." },
   ];
-  $("#copilot-shot").hidden = true;
+  $("#sidekick-shot").hidden = true;
   pilot.hidden = $("#pilot-note").hidden = false;
   let asked = null;
   function steps(state) { // "" | planned | applied
@@ -263,10 +263,10 @@
   function propose(focus) {
     steps("planned");
     const value = el("dd", "", ...(asked.from ? [el("del", "", asked.from)] : []), asked.to);
-    const apply = press("Apply", "primary", () => {
+    const apply = press("Accept", "primary", () => {
       steps("applied");
       const undo = press("Undo", "", () => propose(true));
-      proposal.replaceChildren(el("p", "fresh", "Applied. One undo takes it all back."), el("div", "actions", undo));
+      proposal.replaceChildren(el("p", "fresh", "Accepted. One undo takes it all back."), el("div", "actions", undo));
       undo.focus({ preventScroll: true });
     });
     proposal.replaceChildren(el("div", "fresh", el("p", "", asked.says), el("dl", "", el("dt", "", asked.field), value), apply));

@@ -298,7 +298,7 @@ summary::after { transition: transform .3s var(--ease); }
 .stops span { display: block; font-size: 15px; line-height: 1.45; color: var(--muted); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s var(--ease), opacity .3s; }
 .stops [aria-pressed=true] span { max-height: 4.5em; opacity: 1; }
 
-/* the copilot */
+/* Sidekick */
 .pilot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); min-height: 500px; border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; }
 .mini { margin: 0; padding: 24px; list-style: none; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; }
 .mini .nd + .nd { margin-top: 30px; }
